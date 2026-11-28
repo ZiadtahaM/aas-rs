@@ -250,6 +250,12 @@ Open work, tracked as GitHub issues:
 Also planned, not yet an issue: running the official judge from `aas-rs run`
 in one step, instead of a separate `aas-rs official --run-judge` call.
 
+## Funding
+
+Live LLM evaluation is paused for lack of API budget. See
+[docs/FUNDING.md](docs/FUNDING.md) for what is done, what is missing, and what
+support would pay for.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Most work needs no API key.
