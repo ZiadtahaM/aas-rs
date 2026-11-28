@@ -37,5 +37,7 @@ pub mod env;
 pub mod official;
 pub mod policy;
 pub mod report;
+#[cfg(feature = "rig")]
+pub mod rig_agent;
 pub mod runner;
 pub mod scoring;

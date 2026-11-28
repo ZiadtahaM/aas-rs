@@ -78,6 +78,10 @@ enum PolicyArg {
     AlwaysAbstain,
     /// Seeded per-task coin flip between the two.
     Random,
+    /// LLM agent built on Rig (needs the `rig` feature and AAS_LLM_* variables).
+    /// Makes paid API calls unless pointed at a local server.
+    #[cfg(feature = "rig")]
+    Llm,
 }
 
 #[derive(Args)]
@@ -257,6 +261,12 @@ async fn cmd_run(a: RunArgs) -> Result<ExitCode, CliError> {
         PolicyArg::AlwaysAbstain => run_with(AlwaysAbstain, b, c, keys).await,
         PolicyArg::Random => {
             run_with(SeededRandom::new(Arc::clone(&bench), a.seed), b, c, keys).await
+        }
+        #[cfg(feature = "rig")]
+        PolicyArg::Llm => {
+            let cfg = aas_rs::rig_agent::RigAgentConfig::from_env()
+                .map_err(|e| CliError::Config(e.to_string()))?;
+            run_with(aas_rs::rig_agent::RigAgent::new(&cfg), b, c, keys).await
         }
     };
 
