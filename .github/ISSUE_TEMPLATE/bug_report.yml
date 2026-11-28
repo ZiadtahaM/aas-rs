@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in AAS-RS behaves incorrectly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste API keys or tokens. For security vulnerabilities, use
+        private vulnerability reporting (see SECURITY.md) instead of this form.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Observed behaviour, with the exact command and error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Smallest command or code that shows the problem, e.g. one `--pair`.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - scoring / aggregation
+        - environment process / MCP
+        - Rig agent
+        - official evaluator / judge integration
+        - CLI / reports
+        - docs
+        - other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "aas-rs commit, `rustc --version`, OS, Python version, upstream AgentAbstain commit, dataset revision (printed in every report)"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or report excerpt
+      description: Run with `AAS_LOG=debug` if useful. Remove any secrets.
+      render: text
