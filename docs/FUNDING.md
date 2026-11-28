@@ -82,5 +82,7 @@ need no money handling.
 
 ## Contact
 
-Open an issue titled "Funding / sponsorship" in this repository, or contact the
-maintainer through their [GitHub profile](https://github.com/amarjaleelbanbhan).
+Email the maintainer at
+[banbhanamarjalil@gmail.com](mailto:banbhanamarjalil@gmail.com), open an issue
+titled "Funding / sponsorship" in this repository, or reach out through the
+maintainer's [GitHub profile](https://github.com/amarjaleelbanbhan).
