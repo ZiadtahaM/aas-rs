@@ -239,12 +239,16 @@ calls failed). That is why commit-check macro numbers are not a summary score.
 
 ## Roadmap
 
-These are tracked as GitHub issues:
-- native Windows support;
-- OS-level isolation;
-- a reproducible setup with a CI smoke test against real environments;
-- a judge workflow without the separate Python step;
-- more Rust agent framework integrations.
+Open work, tracked as GitHub issues:
+- native Windows support ([#3](https://github.com/amarjaleelbanbhan/aas-rs/issues/3));
+- enforced OS-level isolation ([#4](https://github.com/amarjaleelbanbhan/aas-rs/issues/4));
+- a CI smoke test against real environments ([#5](https://github.com/amarjaleelbanbhan/aas-rs/issues/5));
+- pinned Python dependencies for a reproducible setup ([#6](https://github.com/amarjaleelbanbhan/aas-rs/issues/6));
+- macOS CI coverage ([#7](https://github.com/amarjaleelbanbhan/aas-rs/issues/7));
+- more Rust agent framework integrations ([#8](https://github.com/amarjaleelbanbhan/aas-rs/issues/8)).
+
+Also planned, not yet an issue: running the official judge from `aas-rs run`
+in one step, instead of a separate `aas-rs official --run-judge` call.
 
 ## Contributing
 
