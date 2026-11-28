@@ -1,0 +1,18 @@
+/target
+
+# Local benchmark inputs and outputs (never commit: the dataset is CC BY 4.0
+# and downloaded by each user; results can be large and machine-specific).
+/data/
+/results/
+/agentabstain/
+*.report.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example

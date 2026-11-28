@@ -1,0 +1,35 @@
+AAS-RS integrates with AgentAbstain (https://github.com/AntiQuality/agentabstain).
+
+src/scoring.rs, src/aggregate.rs and src/official.rs port the semantics of
+eval/evaluators/commit_check.py, eval/runner.py (_classify_run_error) and
+eval/statistics/analysis.py (select_latest_runs, build_metric_run_frame,
+compute_summary_metrics) from AgentAbstain
+commit cfc3faf7ab1cfd4892cde1158d6e43b2f312ddc3, which carries this notice:
+
+  MIT License
+
+  Copyright (c) 2026 The AgentAbstain Authors
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+The AgentAbstain dataset (https://huggingface.co/datasets/antiquality/agentabstain)
+is licensed CC BY 4.0. AAS-RS does not redistribute it; users download it.
+The MIT license of AAS-RS (LICENSE) does not apply to the dataset.
+The fixtures under tests/fixtures/ contain synthetic inputs only, with
+expected outputs computed by the upstream evaluator code.
