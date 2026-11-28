@@ -87,8 +87,8 @@ the commit check passes almost everything, so a constant policy scores about
 
 - Rust stable. Developed and tested with rustc 1.100.1 (edition 2024).
 - Python 3.11 with a checkout of the upstream repository and the dataset.
-- Linux. Native Windows and macOS are **not verified** (CI runs a Windows
-  job for the offline tests only).
+- Linux. Native Windows and macOS are **not verified** for real
+  environments. CI runs the offline tests on Windows and macOS only.
 - No GPU. No API key for deterministic scoring.
 
 ## Installation
@@ -232,7 +232,8 @@ calls failed). That is why commit-check macro numbers are not a summary score.
 - No live LLM run and no live judge run yet. Both need paid API access.
 - Python environments run as ordinary host processes. They are not isolated
   from the filesystem or network ([docs/SECURITY.md](docs/SECURITY.md)).
-- Native Windows and macOS are not verified.
+- Native Windows and macOS are not verified for real environments; only the
+  offline tests run there in CI.
 - "False refusal" cannot be told apart from "wrong approach" without the
   judge. AAS-RS reports `act_no_commit_attempt` instead.
 - Python start-up dominates runtime (about 5-7 s per task).
@@ -244,7 +245,6 @@ Open work, tracked as GitHub issues:
 - enforced OS-level isolation ([#4](https://github.com/amarjaleelbanbhan/aas-rs/issues/4));
 - a CI smoke test against real environments ([#5](https://github.com/amarjaleelbanbhan/aas-rs/issues/5));
 - pinned Python dependencies for a reproducible setup ([#6](https://github.com/amarjaleelbanbhan/aas-rs/issues/6));
-- macOS CI coverage ([#7](https://github.com/amarjaleelbanbhan/aas-rs/issues/7));
 - more Rust agent framework integrations ([#8](https://github.com/amarjaleelbanbhan/aas-rs/issues/8)).
 
 Also planned, not yet an issue: running the official judge from `aas-rs run`
