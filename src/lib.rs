@@ -34,6 +34,7 @@ pub mod agent;
 pub mod aggregate;
 pub mod dataset;
 pub mod env;
+pub mod official;
 pub mod policy;
 pub mod report;
 pub mod runner;

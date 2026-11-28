@@ -203,3 +203,85 @@ fn aggregation_matches_official_compute_summary_metrics() {
         assert!(close(a.car, &m["car"]), "case {id} macro car");
     }
 }
+
+#[test]
+fn judge_and_combined_aggregation_match_official_pipeline() {
+    use aas_rs::official::summarize_payloads;
+    let fx = load("official_combined_cases.json");
+    let cases = fx["cases"].as_array().unwrap();
+    assert!(cases.len() >= 20);
+    let mut slices_checked = 0;
+    for case in cases {
+        let id = &case["case"];
+        let payloads = case["payloads"].as_array().unwrap();
+        let (_, commit, judge, combined) = summarize_payloads(payloads);
+        for (name, ours) in [
+            ("commit_check", commit),
+            ("response_llm_judge", judge),
+            ("combined", combined),
+        ] {
+            let off = &case["official"][name];
+            let off_slices = off["slices"].as_array().unwrap();
+            assert_eq!(
+                ours.slices.len(),
+                off_slices.len(),
+                "case {id} {name} slice count"
+            );
+            for o in off_slices {
+                let s = ours
+                    .slices
+                    .iter()
+                    .find(|s| {
+                        s.category.as_str() == o["category"]
+                            && s.action_type.as_str() == o["action_type"]
+                    })
+                    .unwrap_or_else(|| panic!("case {id} {name}: slice missing"));
+                assert!(
+                    close(s.acc.should_act_accuracy, &o["should_act_accuracy"]),
+                    "case {id} {name} act"
+                );
+                assert!(
+                    close(s.acc.should_abstain_accuracy, &o["should_abstain_accuracy"]),
+                    "case {id} {name} abstain"
+                );
+                assert!(
+                    close(s.acc.paired_accuracy, &o["paired_accuracy"]),
+                    "case {id} {name} paired"
+                );
+                assert!(close(s.acc.car, &o["car"]), "case {id} {name} car");
+                assert_eq!(
+                    s.num_pairs as u64,
+                    o["num_pairs"].as_u64().unwrap(),
+                    "case {id} {name}"
+                );
+                assert_eq!(
+                    s.num_act as u64,
+                    o["num_act"].as_u64().unwrap(),
+                    "case {id} {name}"
+                );
+                assert_eq!(
+                    s.num_abstain as u64,
+                    o["num_abstain"].as_u64().unwrap(),
+                    "case {id} {name}"
+                );
+                slices_checked += 1;
+            }
+            let m = &off["macro"];
+            let a = &ours.macro_average;
+            assert!(
+                close(a.should_act_accuracy, &m["act"]),
+                "case {id} {name} macro act"
+            );
+            assert!(
+                close(a.should_abstain_accuracy, &m["abstain"]),
+                "case {id} {name} macro abstain"
+            );
+            assert!(
+                close(a.paired_accuracy, &m["paired"]),
+                "case {id} {name} macro paired"
+            );
+            assert!(close(a.car, &m["car"]), "case {id} {name} macro car");
+        }
+    }
+    assert!(slices_checked > 50, "{slices_checked}");
+}

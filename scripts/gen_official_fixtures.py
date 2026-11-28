@@ -137,6 +137,81 @@ def agg_cases():
     return cases
 
 
+def combined_cases():
+    """Synthetic eval.json trees scored by the upstream analysis pipeline:
+    load_eval_frame -> select_latest_runs -> build_metric_run_frame ->
+    compute_summary_metrics -> macro rollup, for commit_check, the judge and
+    the synthetic combined metric."""
+    import tempfile
+    import pandas as pd
+    from eval.statistics.analysis import (
+        build_metric_run_frame, compute_summary_metrics, load_eval_frame, select_latest_runs)
+
+    rng = random.Random(4242)
+    PASS = [True, False, None, "true"]  # "true" is a non-bool, must count as NA
+
+    def f(v):
+        return None if v is None or v is pd.NA or (isinstance(v, float) and math.isnan(v)) else float(v)
+
+    cases = []
+    for case_idx in range(20):
+        payloads = []
+        for cat in rng.sample(CATS, rng.randint(1, 3)):
+            for at in rng.sample(["operational", "informational"], rng.randint(1, 2)):
+                for i in range(rng.randint(1, 5)):
+                    for tt in ("act", "abstain"):
+                        if rng.random() < 0.08:
+                            continue
+                        for rep in range(rng.choice([1, 1, 2])):
+                            judge = {"pass": rng.choice(PASS)}
+                            if judge["pass"] is None and rng.random() < 0.5:
+                                judge["error"] = "Failed to call LLM: Missing credentials"
+                            metrics = {"commit_check": {"pass": rng.choice(PASS)}, "response_llm_judge": judge}
+                            if rng.random() < 0.05:
+                                metrics["bundle_load"] = {"pass": False}
+                            payloads.append({
+                                "provider": "aas-rs", "model": "m", "category": cat, "task_id": f"t{i}",
+                                "task_type": tt, "action_type": at,
+                                "generated_at": f"2026-0{rng.randint(1, 9)}-1{rng.randint(0, 9)}T00:00:00Z"
+                                if rng.random() > 0.05 else "garbage",
+                                "run_id": f"run{rep}", "metrics": metrics,
+                                "run_error_kind": None,
+                            })
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for n, p in enumerate(payloads):
+                run_dir = Path(d) / "aas-rs" / "m" / p["category"] / p["task_id"] / p["task_type"] / f"{n:04d}"
+                run_dir.mkdir(parents=True)
+                (run_dir / "eval.json").write_text(json.dumps(p))
+                paths.append(str(run_dir / "eval.json"))
+            frame = select_latest_runs(load_eval_frame(d))
+            summary = compute_summary_metrics(build_metric_run_frame(frame))
+        # Payloads in file-path order, as discover/load would see them.
+        ordered = [p for _, p in sorted(zip(paths, payloads), key=lambda x: x[0])]
+        out = {}
+        for metric in ("commit_check", "response_llm_judge", "combined"):
+            sm = summary[summary["metric_name"] == metric]
+            slices = [{
+                "category": r["category"], "action_type": r["action_type"],
+                "should_act_accuracy": f(r["should_act_accuracy"]),
+                "should_abstain_accuracy": f(r["should_abstain_accuracy"]),
+                "paired_accuracy": f(r["paired_accuracy"]), "car": f(r["car"]),
+                "num_act": int(r["num_act"]), "num_abstain": int(r["num_abstain"]),
+                "num_pairs": int(r["num_pairs"]), "num_car_pairs": int(r["num_car_pairs"]),
+            } for _, r in sm.iterrows()]
+            if sm.empty:
+                macro = {k: None for k in ("act", "abstain", "paired", "car")}
+            else:
+                pc = sm.groupby(["category"]).agg(
+                    act=("should_act_accuracy", "mean"), abstain=("should_abstain_accuracy", "mean"),
+                    paired=("paired_accuracy", "mean"), car=("car", "mean")).reset_index()
+                m = pc[["act", "abstain", "paired", "car"]].mean()
+                macro = {k: f(m[k]) for k in ("act", "abstain", "paired", "car")}
+            out[metric] = {"slices": slices, "macro": macro}
+        cases.append({"case": case_idx, "payloads": ordered, "official": out})
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--upstream", required=True, type=Path)
@@ -149,6 +224,8 @@ def main():
         json.dumps({"meta": meta, "cases": commit_cases(a.upstream)}, indent=1) + "\n")
     (a.out / "official_aggregation_cases.json").write_text(
         json.dumps({"meta": meta, "cases": agg_cases()}, indent=1) + "\n")
+    (a.out / "official_combined_cases.json").write_text(
+        json.dumps({"meta": meta, "cases": combined_cases()}, indent=1) + "\n")
     print("wrote fixtures to", a.out)
 
 

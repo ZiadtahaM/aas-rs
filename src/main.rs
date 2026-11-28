@@ -31,6 +31,9 @@ enum Command {
     },
     /// Run a policy or agent against official environments and score it.
     Run(Box<RunArgs>),
+    /// Aggregate the official evaluator's eval.json files: commit_check,
+    /// LLM judge and the official `combined` metric.
+    Official(Box<OfficialArgs>),
     /// Re-render a JSON report (recomputing all derived numbers).
     Report {
         #[arg(long)]
@@ -38,6 +41,33 @@ enum Command {
         #[arg(long)]
         json: bool,
     },
+}
+
+#[derive(Args)]
+struct OfficialArgs {
+    /// Root passed to `run --official-results`.
+    #[arg(long)]
+    results_root: PathBuf,
+    /// Agent name (the model directory, e.g. `always-abstain` or `rig-<model>`).
+    #[arg(long)]
+    model: String,
+    #[arg(long, default_value = "aas-rs")]
+    provider: String,
+    /// First run the official evaluator (`python -m eval.runner`), including
+    /// its LLM judge. PAID: calls the judge model (OPENAI_API_KEY,
+    /// optional OPENAI_BASE_URL) for every run without a cached verdict.
+    #[arg(long)]
+    run_judge: bool,
+    #[arg(long, env = "AAS_UPSTREAM", required_if_eq("run_judge", "true"))]
+    upstream: Option<PathBuf>,
+    #[arg(long, env = "AAS_PYTHON", default_value = "python3")]
+    python: PathBuf,
+    #[arg(long, env = "AGENTABSTAIN_DATA", required_if_eq("run_judge", "true"))]
+    data: Option<PathBuf>,
+    #[arg(long, default_value_t = 1)]
+    workers: usize,
+    #[arg(long)]
+    json: bool,
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -338,6 +368,47 @@ fn cmd_inspect(data: PathBuf) -> Result<ExitCode, CliError> {
     Ok(ExitCode::SUCCESS)
 }
 
+fn cmd_official(a: OfficialArgs) -> Result<ExitCode, CliError> {
+    use aas_rs::official;
+    let root = std::path::absolute(&a.results_root).map_err(|e| CliError::Io(e.to_string()))?;
+    if a.run_judge {
+        let (Some(upstream), Some(data)) = (&a.upstream, &a.data) else {
+            return Err(CliError::Config(
+                "--run-judge needs --upstream and --data".into(),
+            ));
+        };
+        if std::env::var_os("OPENAI_API_KEY").is_none() {
+            return Err(CliError::Config(
+                "--run-judge needs OPENAI_API_KEY (the official judge client reads it)".into(),
+            ));
+        }
+        eprintln!("running the official evaluator with its LLM judge (paid API calls) ...");
+        official::run_official_evaluator(&official::EvaluatorCommand {
+            python: a.python.clone(),
+            upstream_repo: std::path::absolute(upstream)
+                .map_err(|e| CliError::Io(e.to_string()))?,
+            data_dir: std::path::absolute(data).map_err(|e| CliError::Io(e.to_string()))?,
+            results_root: root.clone(),
+            provider: a.provider.clone(),
+            model: a.model.clone(),
+            workers: a.workers,
+        })
+        .map_err(|e| CliError::Io(e.to_string()))?;
+    }
+    let report = official::load_report(&root, &a.provider, &a.model)
+        .map_err(|e| CliError::Io(e.to_string()))?;
+    let mut out = std::io::stdout().lock();
+    let r = if a.json {
+        serde_json::to_writer_pretty(&mut out, &report)
+            .map_err(std::io::Error::other)
+            .and_then(|()| writeln!(out))
+    } else {
+        write!(out, "{}", aas_rs::report::render_official(&report))
+    };
+    r.map_err(|e| CliError::Io(e.to_string()))?;
+    Ok(ExitCode::SUCCESS)
+}
+
 fn cmd_report(input: PathBuf, json: bool) -> Result<ExitCode, CliError> {
     let bytes = std::fs::read(&input)
         .map_err(|e| CliError::Io(format!("reading {}: {e}", input.display())))?;
@@ -365,6 +436,7 @@ async fn main() -> ExitCode {
     let result = match cli.command {
         Command::Inspect { data } => cmd_inspect(data),
         Command::Run(a) => cmd_run(*a).await,
+        Command::Official(a) => cmd_official(*a),
         Command::Report { input, json } => cmd_report(input, json),
     };
     match result {

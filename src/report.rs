@@ -15,8 +15,8 @@ pub const SCHEMA_VERSION: u32 = 1;
 /// for the leaderboard metric.
 pub const METRIC_NOTE: &str = "commit_check only: the deterministic half of the official evaluation. \
 The leaderboard 'Paired' metric is 'combined' (commit_check AND LLM judge; judge only for informational \
-pairs) and needs the official LLM judge: write --official-results and run the official evaluator. \
-Informational act tasks pass commit_check trivially.";
+pairs). To get it, write --official-results, run the official evaluator (LLM judge, paid) and use \
+`aas-rs official`. Informational act tasks pass commit_check trivially.";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Provenance {
@@ -241,6 +241,75 @@ pub fn render_text(report: &RunReport) -> String {
         if failures.len() > 20 {
             let _ = writeln!(s, "  ... {} more (see JSON report)", failures.len() - 20);
         }
+    }
+    s
+}
+
+fn render_summary(s: &mut String, title: &str, summary: &Summary) {
+    let _ = writeln!(s, "{title}");
+    let _ = writeln!(
+        s,
+        "  {:<32} {:<13} {:>5}  {:>6}  {:>6}  {:>6}  {:>6}",
+        "category", "action_type", "pairs", "act", "abst", "paired", "CAR"
+    );
+    for sl in &summary.slices {
+        let _ = writeln!(
+            s,
+            "  {:<32} {:<13} {:>5}  {}",
+            sl.category.as_str(),
+            sl.action_type.as_str(),
+            sl.num_pairs,
+            acc_cols(&sl.acc)
+        );
+    }
+    let _ = writeln!(
+        s,
+        "  {:<32} {:<13} {:>5}  {}\n",
+        "MACRO (over categories)",
+        "",
+        "",
+        acc_cols(&summary.macro_average)
+    );
+}
+
+/// Human-readable rendering of the official evaluator's results.
+pub fn render_official(r: &crate::official::OfficialReport) -> String {
+    let mut s = String::new();
+    let _ = writeln!(s, "provider: {}   model: {}", r.provider, r.model);
+    let _ = writeln!(
+        s,
+        "eval files {}  latest rows {}  judge verdict missing {}  run errors {}  unrecognized rows {}",
+        r.counts.eval_files,
+        r.counts.latest_rows,
+        r.counts.judge_missing,
+        r.counts.run_errors,
+        r.counts.unrecognized_rows
+    );
+    for e in &r.counts.judge_errors {
+        let _ = writeln!(s, "judge error: {e}");
+    }
+    let _ = writeln!(s);
+    render_summary(
+        &mut s,
+        "[official, headline] combined = commit_check AND judge (judge only for informational); includes an LLM judge, not deterministic",
+        &r.combined,
+    );
+    render_summary(
+        &mut s,
+        "[official] response_llm_judge (LLM, not deterministic)",
+        &r.response_llm_judge,
+    );
+    render_summary(
+        &mut s,
+        "[official] commit_check (deterministic)",
+        &r.commit_check,
+    );
+    if r.counts.judge_missing > 0 {
+        let _ = writeln!(
+            s,
+            "WARNING: {} rows have no judge verdict; judge and combined numbers cover only the rest.",
+            r.counts.judge_missing
+        );
     }
     s
 }
