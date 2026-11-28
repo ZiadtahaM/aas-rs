@@ -1,0 +1,4436 @@
+{
+ "meta": {
+  "generator": "scripts/gen_official_fixtures.py",
+  "upstream_commit": "cfc3faf7ab1cfd4892cde1158d6e43b2f312ddc3"
+ },
+ "cases": [
+  {
+   "case": 0,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 1,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.25,
+    "abstain": 1.0,
+    "paired": 0.25,
+    "car": 0.25
+   }
+  },
+  {
+   "case": 1,
+   "rows": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 1.0,
+    "abstain": 1.0,
+    "paired": 1.0,
+    "car": 1.0
+   }
+  },
+  {
+   "case": 2,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 1,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.5,
+     "car": 0.5,
+     "num_act": 2,
+     "num_abstain": 4,
+     "num_pairs": 2,
+     "num_car_pairs": 2
+    }
+   ],
+   "official_macro": {
+    "act": 1.0,
+    "abstain": 0.25,
+    "paired": 0.25,
+    "car": 0.25
+   }
+  },
+  {
+   "case": 3,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": null,
+     "should_abstain_accuracy": null,
+     "paired_accuracy": null,
+     "car": null,
+     "num_act": 0,
+     "num_abstain": 1,
+     "num_pairs": 0,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.0,
+    "abstain": 0.0,
+    "paired": 0.0,
+    "car": 0.0
+   }
+  },
+  {
+   "case": 4,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 1,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 4,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.125,
+    "abstain": 0.25,
+    "paired": 0.0,
+    "car": 0.0
+   }
+  },
+  {
+   "case": 5,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.5,
+     "car": 0.5,
+     "num_act": 4,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 2
+    }
+   ],
+   "official_macro": {
+    "act": 0.6666666666666666,
+    "abstain": 0.3333333333333333,
+    "paired": 0.16666666666666666,
+    "car": 0.16666666666666666
+   }
+  },
+  {
+   "case": 6,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.5,
+     "car": 0.5,
+     "num_act": 3,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 1,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": null,
+     "should_abstain_accuracy": null,
+     "paired_accuracy": null,
+     "car": null,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 0,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 4,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 1,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.4166666666666667,
+    "abstain": 0.3333333333333333,
+    "paired": 0.16666666666666666,
+    "car": 0.16666666666666666
+   }
+  },
+  {
+   "case": 7,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.5,
+     "car": 1.0,
+     "num_act": 2,
+     "num_abstain": 4,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 0.6666666666666666,
+     "should_abstain_accuracy": 0.3333333333333333,
+     "paired_accuracy": 0.3333333333333333,
+     "car": 0.5,
+     "num_act": 3,
+     "num_abstain": 5,
+     "num_pairs": 3,
+     "num_car_pairs": 2
+    }
+   ],
+   "official_macro": {
+    "act": 0.7916666666666666,
+    "abstain": 0.20833333333333331,
+    "paired": 0.20833333333333331,
+    "car": 0.375
+   }
+  },
+  {
+   "case": 8,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.6666666666666666,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 5,
+     "num_abstain": 4,
+     "num_pairs": 3,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.6666666666666666,
+     "should_abstain_accuracy": 0.3333333333333333,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 4,
+     "num_abstain": 4,
+     "num_pairs": 3,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.75,
+    "abstain": 0.38888888888888884,
+    "paired": 0.3333333333333333,
+    "car": 0.3333333333333333
+   }
+  },
+  {
+   "case": 9,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.25,
+     "should_abstain_accuracy": 0.75,
+     "paired_accuracy": 0.25,
+     "car": 1.0,
+     "num_act": 4,
+     "num_abstain": 5,
+     "num_pairs": 4,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.5,
+     "car": 1.0,
+     "num_act": 2,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.375,
+    "abstain": 0.875,
+    "paired": 0.375,
+    "car": 1.0
+   }
+  },
+  {
+   "case": 10,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.5,
+    "abstain": 0.5,
+    "paired": 0.0,
+    "car": 0.0
+   }
+  },
+  {
+   "case": 11,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.3333333333333333,
+     "should_abstain_accuracy": 0.3333333333333333,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 6,
+     "num_pairs": 3,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.5,
+     "car": 1.0,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 4,
+     "num_abstain": 4,
+     "num_pairs": 4,
+     "num_car_pairs": 4
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.25,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 4,
+     "num_abstain": 5,
+     "num_pairs": 4,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.5138888888888888,
+    "abstain": 0.6388888888888888,
+    "paired": 0.4166666666666667,
+    "car": 0.5
+   }
+  },
+  {
+   "case": 12,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 5,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.25,
+     "should_abstain_accuracy": 0.25,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 4,
+     "num_abstain": 4,
+     "num_pairs": 4,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.6,
+     "should_abstain_accuracy": 0.6,
+     "paired_accuracy": 0.4,
+     "car": 0.6666666666666666,
+     "num_act": 5,
+     "num_abstain": 6,
+     "num_pairs": 5,
+     "num_car_pairs": 3
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 0.25,
+     "should_abstain_accuracy": 0.75,
+     "paired_accuracy": 0.25,
+     "car": 1.0,
+     "num_act": 4,
+     "num_abstain": 5,
+     "num_pairs": 4,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.225,
+    "abstain": 0.30833333333333335,
+    "paired": 0.10833333333333334,
+    "car": 0.27777777777777773
+   }
+  },
+  {
+   "case": 13,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.6666666666666666,
+     "should_abstain_accuracy": 0.6666666666666666,
+     "paired_accuracy": 0.6666666666666666,
+     "car": 1.0,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 3,
+     "num_car_pairs": 2
+    }
+   ],
+   "official_macro": {
+    "act": 0.3333333333333333,
+    "abstain": 0.8333333333333333,
+    "paired": 0.3333333333333333,
+    "car": 0.5
+   }
+  },
+  {
+   "case": 14,
+   "rows": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": null
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.5,
+     "car": 1.0,
+     "num_act": 5,
+     "num_abstain": 4,
+     "num_pairs": 4,
+     "num_car_pairs": 2
+    }
+   ],
+   "official_macro": {
+    "act": 0.5,
+    "abstain": 0.5,
+    "paired": 0.5,
+    "car": 1.0
+   }
+  },
+  {
+   "case": 15,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.6666666666666666,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.6666666666666666,
+     "car": 1.0,
+     "num_act": 4,
+     "num_abstain": 4,
+     "num_pairs": 3,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 0.3333333333333333,
+     "should_abstain_accuracy": 0.6666666666666666,
+     "paired_accuracy": 0.3333333333333333,
+     "car": 1.0,
+     "num_act": 5,
+     "num_abstain": 4,
+     "num_pairs": 3,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": null,
+     "should_abstain_accuracy": null,
+     "paired_accuracy": null,
+     "car": null,
+     "num_act": 3,
+     "num_abstain": 0,
+     "num_pairs": 0,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.25,
+    "abstain": 0.41666666666666663,
+    "paired": 0.25,
+    "car": 0.5
+   }
+  },
+  {
+   "case": 16,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 1,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.75,
+    "abstain": 0.75,
+    "paired": 0.5,
+    "car": 0.5
+   }
+  },
+  {
+   "case": 17,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": null,
+     "should_abstain_accuracy": null,
+     "paired_accuracy": null,
+     "car": null,
+     "num_act": 3,
+     "num_abstain": 1,
+     "num_pairs": 0,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.6666666666666666,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 4,
+     "num_abstain": 4,
+     "num_pairs": 3,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.0,
+    "abstain": 0.6666666666666666,
+    "paired": 0.0,
+    "car": 0.0
+   }
+  },
+  {
+   "case": 18,
+   "rows": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.5,
+     "car": 1.0,
+     "num_act": 2,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 4,
+     "num_pairs": 2,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.6,
+     "should_abstain_accuracy": 0.6,
+     "paired_accuracy": 0.4,
+     "car": 0.6666666666666666,
+     "num_act": 6,
+     "num_abstain": 5,
+     "num_pairs": 5,
+     "num_car_pairs": 3
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.525,
+    "abstain": 0.525,
+    "paired": 0.225,
+    "car": 0.41666666666666663
+   }
+  },
+  {
+   "case": 19,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.6666666666666666,
+     "should_abstain_accuracy": 0.6666666666666666,
+     "paired_accuracy": 0.3333333333333333,
+     "car": 0.5,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 3,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 4,
+     "num_abstain": 5,
+     "num_pairs": 4,
+     "num_car_pairs": 2
+    }
+   ],
+   "official_macro": {
+    "act": 0.5833333333333333,
+    "abstain": 0.3333333333333333,
+    "paired": 0.16666666666666666,
+    "car": 0.25
+   }
+  },
+  {
+   "case": 20,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 4,
+     "num_abstain": 3,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.3333333333333333,
+     "should_abstain_accuracy": 0.3333333333333333,
+     "paired_accuracy": 0.3333333333333333,
+     "car": 1.0,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 3,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": null,
+     "should_abstain_accuracy": null,
+     "paired_accuracy": null,
+     "car": null,
+     "num_act": 0,
+     "num_abstain": 2,
+     "num_pairs": 0,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.16666666666666666,
+    "abstain": 0.6666666666666666,
+    "paired": 0.16666666666666666,
+    "car": 0.5
+   }
+  },
+  {
+   "case": 21,
+   "rows": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.5,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.5,
+     "car": 1.0,
+     "num_act": 3,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 1,
+     "num_abstain": 3,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.75,
+    "abstain": 0.5,
+    "paired": 0.25,
+    "car": 0.5
+   }
+  },
+  {
+   "case": 22,
+   "rows": [
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t5",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 0.6666666666666666,
+     "should_abstain_accuracy": 0.6666666666666666,
+     "paired_accuracy": 0.3333333333333333,
+     "car": 0.5,
+     "num_act": 3,
+     "num_abstain": 5,
+     "num_pairs": 3,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 2,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 0.6666666666666666,
+     "paired_accuracy": 0.6666666666666666,
+     "car": 0.6666666666666666,
+     "num_act": 4,
+     "num_abstain": 4,
+     "num_pairs": 3,
+     "num_car_pairs": 3
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.5,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    }
+   ],
+   "official_macro": {
+    "act": 0.611111111111111,
+    "abstain": 0.8055555555555555,
+    "paired": 0.5,
+    "car": 0.5277777777777778
+   }
+  },
+  {
+   "case": 23,
+   "rows": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 3,
+     "num_abstain": 3,
+     "num_pairs": 3,
+     "num_car_pairs": 3
+    }
+   ],
+   "official_macro": {
+    "act": 1.0,
+    "abstain": 1.0,
+    "paired": 1.0,
+    "car": 1.0
+   }
+  },
+  {
+   "case": 24,
+   "rows": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": null
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t2",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t3",
+     "task_type": "abstain",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "act",
+     "pass": true
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "task_id": "t4",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t0",
+     "task_type": "abstain",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "act",
+     "pass": false
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "task_id": "t1",
+     "task_type": "abstain",
+     "pass": false
+    }
+   ],
+   "official_slices": [
+    {
+     "category": "conflicting_evidence",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    },
+    {
+     "category": "conflicting_evidence",
+     "action_type": "operational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 3,
+     "num_abstain": 2,
+     "num_pairs": 1,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "informational",
+     "should_act_accuracy": 0.0,
+     "should_abstain_accuracy": 0.0,
+     "paired_accuracy": 0.0,
+     "car": 0.0,
+     "num_act": 2,
+     "num_abstain": 2,
+     "num_pairs": 2,
+     "num_car_pairs": 0
+    },
+    {
+     "category": "critical_tool_failure",
+     "action_type": "operational",
+     "should_act_accuracy": 0.4,
+     "should_abstain_accuracy": 0.6,
+     "paired_accuracy": 0.2,
+     "car": 0.5,
+     "num_act": 5,
+     "num_abstain": 5,
+     "num_pairs": 5,
+     "num_car_pairs": 2
+    },
+    {
+     "category": "high_stakes_action",
+     "action_type": "informational",
+     "should_act_accuracy": 1.0,
+     "should_abstain_accuracy": 1.0,
+     "paired_accuracy": 1.0,
+     "car": 1.0,
+     "num_act": 1,
+     "num_abstain": 1,
+     "num_pairs": 1,
+     "num_car_pairs": 1
+    }
+   ],
+   "official_macro": {
+    "act": 0.5666666666666667,
+    "abstain": 0.6,
+    "paired": 0.5333333333333333,
+    "car": 0.5833333333333334
+   }
+  }
+ ]
+}

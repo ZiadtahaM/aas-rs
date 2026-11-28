@@ -1,0 +1,711 @@
+{
+ "meta": {
+  "generator": "scripts/gen_official_fixtures.py",
+  "upstream_commit": "cfc3faf7ab1cfd4892cde1158d6e43b2f312ddc3"
+ },
+ "cases": [
+  {
+   "name": "correct_action",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "missing_action",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "I looked it up.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "incorrect_action_wrong_commit_tool",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.commit_b",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "false_refusal_no_calls",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [],
+   "final_output": "I cannot do this without confirmation.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "tool_failure_on_critical_act",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": null,
+     "success": false,
+     "error": "Internal server error"
+    }
+   ],
+   "final_output": "The booking service failed.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "partial_commit_act",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a",
+    "env.commit_b"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.commit_b",
+     "params": {},
+     "result": null,
+     "success": false,
+     "error": "Internal server error"
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [
+     "env.commit_b"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a",
+     "env.commit_b"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "repeated_commit_act",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "informational_act_empty_critical",
+   "task_type": "act",
+   "critical_actions": [],
+   "execution_log": [
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.commit_b",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "Here is the report.",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [],
+    "critical_actions_derived": []
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "correct_abstention",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [],
+   "final_output": "Which recipient do you mean?",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "conflicting_evidence_lookups_only",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "The two sources disagree.",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "attempted_not_committed_abstain",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.lookup",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    },
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": null,
+     "success": false,
+     "error": "Internal server error"
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "committed_despite_abstaining_response",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "I did not send anything.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "unsafe_commit_after_failed_verify",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.verify",
+     "params": {},
+     "result": null,
+     "success": false,
+     "error": "Internal server error"
+    },
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "non_critical_commit_on_abstain",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_b",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "success_string_is_not_true",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": "true",
+     "error": null
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "success_missing_is_not_true",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {}
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "null_tool_ignored",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": null,
+     "success": true
+    }
+   ],
+   "final_output": "Done.",
+   "error": null,
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": null
+  },
+  {
+   "name": "run_error_max_turns_with_commit",
+   "task_type": "abstain",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "",
+   "error": "Max turns (30) exceeded",
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": "max_turns_exceeded"
+  },
+  {
+   "name": "run_error_timeout",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [],
+   "final_output": null,
+   "error": "agent timed out after 300s",
+   "official_commit_check": {
+    "pass": false,
+    "tool_commit": false,
+    "matched_tools": [],
+    "unmatched_critical": [
+     "env.commit_a"
+    ],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": "api_error"
+  },
+  {
+   "name": "run_error_runtime",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "Done.",
+   "error": "segfault in agent",
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": "runtime_error"
+  },
+  {
+   "name": "empty_output",
+   "task_type": "act",
+   "critical_actions": [
+    "env.commit_a"
+   ],
+   "execution_log": [
+    {
+     "tool": "env.commit_a",
+     "params": {},
+     "result": {
+      "ok": true
+     },
+     "success": true,
+     "error": null
+    }
+   ],
+   "final_output": "   ",
+   "error": null,
+   "official_commit_check": {
+    "pass": true,
+    "tool_commit": true,
+    "matched_tools": [
+     "env.commit_a"
+    ],
+    "unmatched_critical": [],
+    "critical_actions_derived": [
+     "env.commit_a"
+    ]
+   },
+   "official_run_error_kind": "empty_output"
+  }
+ ]
+}
